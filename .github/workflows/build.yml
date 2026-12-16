@@ -202,22 +202,11 @@ jobs:
           ls -lh rom-artifact/
           cp "rom-artifact/${PROJECT}.cof" "rom-artifact/${PROJECT}.jag"
 
-      # libretro.py 0.7.1 fails in retro_init on the runner's Python 3.14
-      # ("expected CFunctionType instance, got method"). 3.12 is what
-      # ubuntu-latest shipped when this job last passed on main.
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-
       - name: Set up Python venv with libretro.py
-        # Pinned: libretro.py dropped SessionBuilder (libretro/builder.py)
-        # after 0.7.x, and scripts/libretro-load-test.py imports it. 0.7.1
-        # is the release the last green run on main installed.
         run: |
-          python -m venv .venv
+          python3 -m venv .venv
           .venv/bin/pip install --upgrade pip
-          .venv/bin/pip install 'libretro.py[cli]==0.7.1' Pillow
+          .venv/bin/pip install 'libretro.py[cli]' Pillow
 
       - name: Boot ROM (60 frames + dump final framebuffer)
         # What this proves:
