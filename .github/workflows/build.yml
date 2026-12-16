@@ -203,10 +203,13 @@ jobs:
           cp "rom-artifact/${PROJECT}.cof" "rom-artifact/${PROJECT}.jag"
 
       - name: Set up Python venv with libretro.py
+        # Pinned: libretro.py dropped SessionBuilder (libretro/builder.py)
+        # after 0.7.x, and scripts/libretro-load-test.py imports it. 0.7.1
+        # is the release the last green run on main installed.
         run: |
           python3 -m venv .venv
           .venv/bin/pip install --upgrade pip
-          .venv/bin/pip install 'libretro.py[cli]' Pillow
+          .venv/bin/pip install 'libretro.py[cli]==0.7.1' Pillow
 
       - name: Boot ROM (60 frames + dump final framebuffer)
         # What this proves:
