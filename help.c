@@ -683,7 +683,7 @@ void DrawHelp(int option){
                         case 0:
                             updateLine(settings, mainFont, helpLineTextBox[0], "TIMING TEST", 999999, 999999, GREEN);
 
-                            updateLine(settings, mainFont, helpTextBox, "Times a few 68000 instructions and blitter modes on this system and compares them with real-console measurements from Budfolk's Atari Jaguar Almanac (atari-jaguar.com, CC BY 4.0).^Values are in system clocks (26.59 MHz): per instruction for the 68000 running from DRAM, per pixel for the blitter. The clock source is the VC line counter. The screen blanks while measuring.^Rows within 5% of the reference show OK. A real console should pass. Emulators with simplified bus or blitter timing show DIFF. The reference was taken with the display off, so small differences are normal.^^A: measure again^DOWN+OPTION: this help   OPTION: exit", 999999, 999999, WHITE);
+                            updateLine(settings, mainFont, helpTextBox, "Times 68000 instructions and blitter modes on this system and compares them with real-console measurements from Budfolk's Atari Jaguar Almanac (atari-jaguar.com, CC BY 4.0).^Values are system clocks (26.59 MHz): per instruction for the 68000 in DRAM, per pixel for the blitter. The screen blanks while measuring.^Rows within 5% of the reference show OK. A real console should pass. Emulators with simplified bus or blitter timing show DIFF.^^A: measure again^DOWN+OPTION: this help   OPTION: exit", 999999, 999999, WHITE);
                             highlightHelpPhrase(helpTextBox, "DOWN+OPTION");
                         break;
                     }
