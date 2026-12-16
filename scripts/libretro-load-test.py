@@ -66,7 +66,7 @@ def main(argv: list[str]) -> int:
         return 66
 
     try:
-        from libretro import SessionBuilder
+        import libretro
     except ImportError:
         print(
             "libretro.py is not installed. From the repo root:\n"
@@ -77,7 +77,16 @@ def main(argv: list[str]) -> int:
         )
         return 1
 
-    builder = SessionBuilder.defaults(str(args.core)).with_content(str(args.content))
+    # Newer libretro.py releases have no SessionBuilder: the Session
+    # constructor takes the core and the content itself. An unpinned
+    # install moved CI onto that API, so accept either.
+    if hasattr(libretro, "SessionBuilder"):
+        def open_session():
+            builder = libretro.SessionBuilder.defaults(str(args.core))
+            return builder.with_content(str(args.content)).build()
+    else:
+        def open_session():
+            return libretro.Session(str(args.core), str(args.content))
 
     print(f">> core:    {args.core}", flush=True)
     print(f">> content: {args.content} ({args.content.stat().st_size:,} bytes)", flush=True)
@@ -112,7 +121,7 @@ def main(argv: list[str]) -> int:
     ## as failure; "load_game returned True" anywhere in the log is success.
     print(">> about to call load_game...", flush=True)
     try:
-        with builder.build() as session:
+        with open_session() as session:
             print(">> load_game returned True; core initialised successfully.", flush=True)
             for i in range(args.frames):
                 session.run()

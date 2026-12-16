@@ -206,7 +206,9 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/pip install --upgrade pip
-          .venv/bin/pip install 'libretro.py[cli]' Pillow
+          # Pinned: an unpinned install picked up a release without the
+          # API the load test used, and this job went red on every PR.
+          .venv/bin/pip install 'libretro.py[cli]==0.12.0' Pillow
 
       - name: Boot ROM (60 frames + dump final framebuffer)
         # What this proves:
