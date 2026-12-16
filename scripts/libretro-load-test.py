@@ -66,7 +66,7 @@ def main(argv: list[str]) -> int:
         return 66
 
     try:
-        from libretro import SessionBuilder
+        import libretro
     except ImportError:
         print(
             "libretro.py is not installed. From the repo root:\n"
@@ -77,7 +77,22 @@ def main(argv: list[str]) -> int:
         )
         return 1
 
-    builder = SessionBuilder.defaults(str(args.core)).with_content(str(args.content))
+    # Newer libretro.py releases have no SessionBuilder: the Session
+    # constructor takes the core and the content itself. An unpinned
+    # install moved CI onto that API, so accept either.
+    #
+    # The perf driver is switched off on both paths. The core asks for the
+    # perf interface in retro_init, and libretro.py (0.7.1 and 0.12.0 both)
+    # raises "expected CFunctionType instance, got method" while building
+    # the callback struct, which fails the load before load_game runs. A
+    # core must cope with a frontend that has no perf interface.
+    if hasattr(libretro, "SessionBuilder"):
+        def open_session():
+            builder = libretro.SessionBuilder.defaults(str(args.core))
+            return builder.with_content(str(args.content)).with_perf(None).build()
+    else:
+        def open_session():
+            return libretro.Session(str(args.core), str(args.content), perf=None)
 
     print(f">> core:    {args.core}", flush=True)
     print(f">> content: {args.content} ({args.content.stat().st_size:,} bytes)", flush=True)
@@ -112,7 +127,7 @@ def main(argv: list[str]) -> int:
     ## as failure; "load_game returned True" anywhere in the log is success.
     print(">> about to call load_game...", flush=True)
     try:
-        with builder.build() as session:
+        with open_session() as session:
             print(">> load_game returned True; core initialised successfully.", flush=True)
             for i in range(args.frames):
                 session.run()
@@ -141,6 +156,11 @@ def main(argv: list[str]) -> int:
             sys.stderr.flush()
     except Exception as exc:
         print(f"!! load failed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        # libretro.py wraps errors from its own callbacks; the wrapped one
+        # is the only line that says what went wrong.
+        if exc.__cause__ is not None:
+            cause = exc.__cause__
+            print(f"!! caused by: {type(cause).__name__}: {cause}", file=sys.stderr, flush=True)
         return 2
 
     return 0

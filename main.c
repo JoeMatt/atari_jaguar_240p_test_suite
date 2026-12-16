@@ -1148,7 +1148,7 @@ void HardwareMenu(){
     /* Max 1-based menuState value (cursor wraps between 1 and
      * lastMenuLine). Memory Track is inside the CD Probe screen (A
      * button), not a standalone menu entry. */
-    int lastMenuLine = 15;
+    int lastMenuLine = 16;
     settings->menuState = 1;
     
     hide_display_layer(settings->d, 2);
@@ -1172,9 +1172,13 @@ void HardwareMenu(){
     updateLine(settings, mainFont, lineTextBox[11], "Sprite Stress Test",     settings->lineXOffset, setLineYPos(10), WHITE);
     updateLine(settings, mainFont, lineTextBox[12], "JagLink Test",           settings->lineXOffset, setLineYPos(11), WHITE);
 
-    updateLine(settings, mainFont, lineTextBox[13], "Help",              settings->lineXOffset, setLineYPos(13), WHITE);
-    updateLine(settings, mainFont, lineTextBox[14], "Options",           settings->lineXOffset, setLineYPos(14), WHITE);
-    updateLine(settings, mainFont, lineTextBox[15], "Back to Main Menu", settings->lineXOffset, setLineYPos(15), WHITE);
+    updateLine(settings, mainFont, lineTextBox[13], "Timing Test",            settings->lineXOffset, setLineYPos(12), WHITE);
+
+    /* No blank row above Help here: a 17th row would land on the
+     * video mode label at the bottom of the screen. */
+    updateLine(settings, mainFont, lineTextBox[14], "Help",              settings->lineXOffset, setLineYPos(13), WHITE);
+    updateLine(settings, mainFont, lineTextBox[15], "Options",           settings->lineXOffset, setLineYPos(14), WHITE);
+    updateLine(settings, mainFont, lineTextBox[16], "Back to Main Menu", settings->lineXOffset, setLineYPos(15), WHITE);
     
     updateLine(settings, mainFont, lineTextBox[0], settings->PALNTSC ? "NTSC VDP 320x240p" : "PAL VDP 320x288p", 184, 200 + settings->PALOffset, WHITE);
        
@@ -1321,8 +1325,15 @@ void HardwareMenu(){
 
                 break;
 
-                //Help
+                //Timing Test (68000 and blitter speed vs real console)
                 case 13:
+
+                    TimingTest();
+
+                break;
+
+                //Help
+                case 14:
 
                     hide_or_show_display_layer_range(settings->d, 0, 0, 15);
                     hide_or_show_display_layer_range(settings->d, 1, 14, 14);
@@ -1334,13 +1345,13 @@ void HardwareMenu(){
                 break;
 
                 //Options
-                case 14:
+                case 15:
 
                     OptionsMenu();
 
                 break;
 
-                case 15:
+                case 16:
 
                     done = 1;
 

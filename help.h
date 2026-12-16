@@ -56,6 +56,7 @@
 #define HELP_JAGUAR_CD 40
 #define HELP_MEMORY_TRACK 41
 #define HELP_JAGLINK_TEST 42
+#define HELP_TIMING_TEST 43
 
 extern uint8_t help;
 phrase *helpData;

@@ -58,10 +58,12 @@ Tests are grouped into five top-level menus. Items in **bold** were added or sub
 | **Test Patterns** | Pluge · Color Bars · EBU Color Bars · SMPTE Color Bars · Referenced Color Bars · Color Bleed Check · Monoscope · Grid · Gray Ramp · White & RGB Screens · 100 IRE · Sharpness · Overscan · Convergence · **More Patterns →** (**Color Bars w/ Gray** · **Linearity** · **Phase** · **Brightness** · **Contrast** · **Y/C Delay** · **Diagonal**) |
 | **Video Tests** | Drop Shadow · **Striped Sprite** · Lag Test · **Manual Lag Test** · Timing & Reflex · Scroll · **Vertical Scroll** · Grid Scroll · Horiz/Vert Stripes · Checkerboard · Backlight Zone · **Alternate 240p/480i** |
 | **Audio Tests** | Sound Test · Audio Sync · **L/R Balance + 1 kHz Tone** · **MDFourier Sweep** |
-| **Hardware Tools** | Controller Test · **Pro Controller Test** · **Rotary Controller Test** · GPU Memory Viewer · DSP Memory Viewer · DRAM Memory Viewer · **System Info** · **Jaguar CD Probe** · **Video Mode Test** (Resolution Switching) · **EEPROM Test** · **Sprite Stress Test** · **JagLink Test** |
+| **Hardware Tools** | Controller Test · **Pro Controller Test** · **Rotary Controller Test** · GPU Memory Viewer · DSP Memory Viewer · DRAM Memory Viewer · **System Info** · **Jaguar CD Probe** · **Video Mode Test** (Resolution Switching) · **EEPROM Test** · **Sprite Stress Test** · **JagLink Test** · **Timing Test** |
 | **Screen Savers** | **Color Cycle** · **Bouncing Square** · **Scrolling Bars** |
 
 In-app **Help** screens (per menu and per test) document the purpose, expected output, and any test-specific button bindings.
+
+The **Timing Test** times a few 68000 instructions and blitter modes on the system it runs on and shows them next to real-console measurements, so an emulator or FPGA core can be checked against hardware. The reference numbers come from [Budfolk's Atari Jaguar Almanac](https://atari-jaguar.com) and are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only the numbers are taken from the Almanac; the test code is original.
 
 ## Screenshots
 
@@ -586,6 +588,7 @@ git push origin v1.2.3
 | Donna art | Jose Salot ([@pepe_salot](https://twitter.com/pepe_salot)) |
 | Main menu art | Asher |
 | Extra patterns & collaboration | Konsolkongen & shmups regulars |
+| Real-console timing data (Timing Test) | [Budfolk's Atari Jaguar Almanac](https://atari-jaguar.com), texts and measurements [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | SDK (rmvlib + jlibc) | [theRemovers](https://github.com/theRemovers/rmvlib) |
 | Cart-header tooling | Adapted from Tursilion's [makefastboot](https://github.com/tursilion/makefastboot/) and [Jiffi](https://reboot.untergrund.net/new-reboot/jiffi.html) |
 
