@@ -110,6 +110,7 @@ void DrawHelp(int option){
         case HELP_JAGUAR_CD:
         case HELP_MEMORY_TRACK:
         case HELP_JAGLINK_TEST:
+        case HELP_TIMING_TEST:
             totalPages = 1;
         break;
 
@@ -669,6 +670,20 @@ void DrawHelp(int option){
                             updateLine(settings, mainFont, helpLineTextBox[0], "JAGLINK TEST", 999999, 999999, GREEN);
 
                             updateLine(settings, mainFont, helpTextBox, "Probes the Jerry UART registers used by the JagLink network adapter. ASIDATA ($F10030) is the 16-bit data register, ASICTRL ($F10032) the control/status register, and ASICLK ($F10034) the baud-rate clock divider.^On a base Jaguar these read 0x0000 or 0xFFFF (open bus). Any other value suggests a JagLink or compatible serial device is present.^Limitations: this probe and the loopback test do not validate a full JagLink session/protocol. Open-bus heuristics can also give false positives or false negatives depending on hardware or emulator behavior.^^A: loopback test (writes 0xA5, reads back)^DOWN+OPTION: this help   OPTION: exit", 999999, 999999, WHITE);
+                            highlightHelpPhrase(helpTextBox, "DOWN+OPTION");
+                        break;
+                    }
+
+                break;
+
+                case HELP_TIMING_TEST:
+
+                    switch(page){
+
+                        case 0:
+                            updateLine(settings, mainFont, helpLineTextBox[0], "TIMING TEST", 999999, 999999, GREEN);
+
+                            updateLine(settings, mainFont, helpTextBox, "Times a few 68000 instructions and blitter modes on this system and compares them with real-console measurements from Budfolk's Atari Jaguar Almanac (atari-jaguar.com, CC BY 4.0).^Values are in system clocks (26.59 MHz): per instruction for the 68000 running from DRAM, per pixel for the blitter. The clock source is the VC line counter. The screen blanks while measuring.^Rows within 5% of the reference show OK. A real console should pass. Emulators with simplified bus or blitter timing show DIFF. The reference was taken with the display off, so small differences are normal.^^A: measure again^DOWN+OPTION: this help   OPTION: exit", 999999, 999999, WHITE);
                             highlightHelpPhrase(helpTextBox, "DOWN+OPTION");
                         break;
                     }

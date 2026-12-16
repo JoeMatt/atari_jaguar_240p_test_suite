@@ -23,6 +23,7 @@
 #include "controller_test.h"
 #include "eeprom_test.h"
 #include "sprite_stress.h"
+#include "timing_test.h"
 
 extern uint8_t back;
 phrase *backData;

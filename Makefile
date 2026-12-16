@@ -107,7 +107,9 @@ SRCC=	main.c\
 	extra_tests.c\
 	controller_test.c\
 	eeprom_test.c\
-	sprite_stress.c
+	sprite_stress.c\
+	timing_core.c\
+	timing_test.c
 SRCS=
 SRCH=
 STRUCT_S=$(wildcard ./struct/*.s)
